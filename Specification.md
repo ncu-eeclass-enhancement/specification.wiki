@@ -67,13 +67,42 @@
 - 請求建立教材索引
 
   ```raml
-  /index/{courseId}:
+  /message/{courseId}/index:
     post:
       headers:
         X-With-Cookie:
-          example: "PHPSESSID=...; account=...; accesstoken=..."
+          example: PHPSESSID=...; account=...; accesstoken=...
       responses:
-        201
+        201:
+          application/json:
+            type: object
+            properties:
+              history:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    sender:
+                      type: number
+                      description: 0->system, 1->user
+                    content:
+                      type: string
+  ```
+
+- 傳送訊息
+
+  ```raml
+  /message/{courseId}/send:
+    post:
+      headers:
+        X-With-Cookie:
+          example: PHPSESSID=...; account=...; accesstoken=...
+      body:
+        application/json:
+          type: object
+          properties:
+            content:
+              type: string
   ```
 
 # 課程通知
