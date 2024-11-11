@@ -14,7 +14,7 @@
 
 > Designer 目前從缺
 
-# 開發流程
+# 開發流程與規範
 
 ## GitHub Tour
 
@@ -29,13 +29,34 @@
 
 [AI Assistant Extension](https://github.com/orgs/ncu-eeclass-enhancement/projects/1) 為本次課程需完成的專案。
 
-- 我們採用 Kanban Board 的方式進行
+- 我們採用 Kanban Board 的方式進行，上面每個任務我們稱之為 ticket
 - 狀態說明：
   - Backlog：
     - (Drafted): 尚未完成規劃的 features 與 bugs。
-    - (Issued): 已完成規劃的 features 與 bugs。應附上 spec 或 bug issue 的連結。
+    - (Issued): 已完成規劃的 features 與 bugs。應附上 spec 的連結。
   - Ready：dev 與 planner 或 bug reporter 已確認規格完整，可以開始開發。
   - In Progress：正在開發的 features 或 bugs。
   - Done：相關 pull requets 已 merge 進 main。
 
+## Commit Convention
+
+- **Branch On Ticket**
+  
+  請在不同的 branch 開發，以確保開發歷程可回溯、並避免衝突。其中 branch name 為該 ticket 的編號與內容概述，空格以 `_` 連接。
+  
+  > 範例：
+  >
+  > ![image](https://github.com/user-attachments/assets/ea512b2a-1980-4beb-a81c-23da7d3a8587)
+  >
+  > 這張 ticket 對應到的 branch name 為 `1_write_development_flow`
+
+  > - 開啟新 branch 指令: `git checkout -b BRANCH_NAME`
+  > - 將新 brach 推送至 remote: `git push -u origin BRANCH_NAME`
+  > - 進入特定 branch 指令: `git checkout BRANCH_NAME`
+
+- **Pull Request**
+  
+  由於大家都很忙碌，為了加速開發，我們不需進行 code review，但仍要發佈 pull request 才能 merge 進 main。PR 名稱與 branch name 相同。並且請使用 squash merge 的方式，以避免產生過多無謂的 commit 紀錄，如下圖被選中的的藍色選項。
+
+  ![image](https://github.com/user-attachments/assets/a39aed1a-bf8e-4266-89f7-9992f49b8cb7)
 
