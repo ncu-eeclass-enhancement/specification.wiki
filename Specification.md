@@ -73,7 +73,7 @@
         X-With-Cookie:
           example: PHPSESSID=...; account=...; accesstoken=...
       responses:
-        201:
+        200:
           application/json:
             type: object
             properties:
@@ -103,6 +103,16 @@
           properties:
             content:
               type: string
+      responses:
+        200:
+          application/json:
+            type: object
+            properties:
+              sender:
+                type: number
+                description: 0->system, 1->user
+              content:
+                type: string
   ```
 
 # 課程通知
