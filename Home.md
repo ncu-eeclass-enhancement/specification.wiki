@@ -7,3 +7,7 @@
 |GitHub Account|Responsibilities|
 |-|-|
 |[@an920107](https://github.com/an920107)|PM, Planner, API Gateway, Database|
+|[@boyiliu1007](https://github.com/boyiliu1007)|Browser Extension|
+|[@takoooo1201](https://github.com/takoooo1201)|LLM|
+|[@yuan3x2](https://github.com/yuan3x2)|Web Crawler|
+|[@Zoe-Cookie](https://github.com/Zoe-Cookie)|Notification|
