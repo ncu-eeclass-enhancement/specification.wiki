@@ -1,6 +1,6 @@
 # 基本架構
 
-![image](https://github.com/user-attachments/assets/b484fa1e-087d-42a2-9199-8b70d55cf1dd)
+<img src="https://github.com/user-attachments/assets/f58751a8-3cfb-4fdb-8049-34de286b732e" width=600 />
 
 # 登入
 
@@ -13,5 +13,28 @@
     ```
 
 # 課程內容重點整理
+
+[Figma](https://www.figma.com/design/eut9i8cXKOBFcKRCG18FuD/EEClass-With-AI?node-id=1-9&t=gANPPYOIFWQWut3o-1)
+
+- 在左側新增一個 entry point，點擊後在右下角彈出聊天視窗
+
+  |Entry Point|Chat Room|
+  |-|-|
+  |![image](https://github.com/user-attachments/assets/ed5ff966-971c-4a6a-ac4c-2eb2559de187)|![image](https://github.com/user-attachments/assets/616b40e9-8fb0-4811-97d6-999a7cf0585d)|
+
+  - 在 overlay 外點擊將關閉聊天室，保留對話紀錄
+  - 訊息輸入框最多三行，超過需使用 scroller
+
+- 開啟聊天室的同時，需爬取課程教材（僅限 PDF 檔）
+
+  - extension 送請求到 backend，取得回覆前，輸入框 disabled、播放 loading 圓圈動畫
+  - 透過 web crawler 下載課程教材，並透過 rag 建立索引
+  - 需要 cache 機制，若教材沒有更新，不需要重新下載及 index
+
+- 輸入聊天室訊息後，以 streaming 的方式將文字訊息逐步顯示在聊天室中。
+
+- 在訊息回覆完畢以前，disable 輸入框。
+
+- 無編輯、中斷功能。
 
 # 課程通知
