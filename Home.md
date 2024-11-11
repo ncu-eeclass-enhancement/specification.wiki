@@ -39,6 +39,13 @@
   - Ready：dev 與 planner 或 bug reporter 已確認規格完整，可以開始開發。
   - In Progress：正在開發的 features 或 bugs。
   - Done：相關 pull requets 已 merge 進 main。
+- Feature ticket 通常是比較大的、粗略的，實作時可自行拆分成數個 sub tasks，名稱為 `[LABEL](ORIGINAL_NUM) TITLE`，並在 issue description 附上 sub tasks 的 issue 連結
+  
+  > 範例：
+  > 
+  > ![image](https://github.com/user-attachments/assets/abc90755-b12b-4a32-addb-00a87f43def8)
+  >
+  > 若我想拆分成 *資料庫建表* 以及 *API 實作*，名稱則分別可以為 `[API](1) History db table`, `[API](1) Indexing endpoint`
 
 ## Commit Convention
 
