@@ -9,10 +9,12 @@
   - 已登入：在每次向後端的 request，都要在 headers 中帶入
 
     ```json
-    { "With-Cookie": "PHPSESSID=...; account=...; accesstoken=..." }
+    { "X-With-Cookie": "PHPSESSID=...; account=...; accesstoken=..." }
     ```
 
 # 課程內容重點整理
+
+## 前端與概覽
 
 [Figma](https://www.figma.com/design/eut9i8cXKOBFcKRCG18FuD/EEClass-With-AI?node-id=1-9&t=gANPPYOIFWQWut3o-1)
 
@@ -36,5 +38,42 @@
 - 在訊息回覆完畢以前，disable 輸入框。
 
 - 無編輯、中斷功能。
+
+## Web Crawler
+
+- 取得課程教材最後更新時間
+
+  ```python
+  def last_update(cookie: str, course_id: str) -> datetime
+  ```
+
+- 取得課程教材的檔案
+
+  ```python
+  class Handouts:
+      filename: str
+      content: bytes
+      updated_time: datetime
+  
+  def get_handouts(cookie: str, course_id: str) -> list[Handouts]
+  ```
+
+## LLM
+
+待確認
+
+## API Gateway
+
+- 請求建立教材索引
+
+  ```raml
+  /index/{courseId}:
+    post:
+      headers:
+        X-With-Cookie:
+          example: "PHPSESSID=...; account=...; accesstoken=..."
+      responses:
+        201
+  ```
 
 # 課程通知
