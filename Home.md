@@ -24,6 +24,8 @@
 
 - [chrome-extension](https://github.com/ncu-eeclass-enhancement/chrome-extension): 僅存放 Chrome extension 的程式碼，以 TypeScript 撰寫。
 - [backend](https://github.com/ncu-eeclass-enhancement/backend): 存放所有後端功能，以 Python 實作。
+  
+  > 各項功能放在各自的資料夾中，由 API 呼叫其他模組。
 
 ### Projects
 
