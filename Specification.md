@@ -50,17 +50,47 @@
 - 取得課程教材的檔案
 
   ```python
-  class Handouts:
+  class Handout:
       filename: str
       content: bytes
       updated_time: datetime
   
-  def get_handouts(cookie: str, course_id: str) -> list[Handouts]
+  def get_handouts(cookie: str, course_id: str) -> list[Handout]
   ```
 
 ## LLM
 
-待確認
+- 更新課程教材到向量資料庫
+
+  ```python
+  def update_handouts(course_id: str, handouts: list[Handout]) -> None
+  ```
+
+- 傳送與回覆訊息
+
+  ```python
+  async def message(course_id: str, content: str) -> AsyncGenerator[str, None]
+  ```
+
+  <details><summary>AsyncGenerator example code</summary>
+
+      import asyncio
+      from random import random
+      from typing import AsyncGenerator 
+
+      async def message(content: str) -> AsyncGenerator[str, None]:
+          for c in content:
+            await asyncio.sleep(random())
+            yield c
+
+      async def main() -> None:
+          m = message('Hello, World!')
+          async for c in m:
+          print(c, end='', flush=True)
+
+      if __name__ == '__main__':
+          asyncio.run(main())
+  </details>
 
 ## API Gateway
 
@@ -113,6 +143,16 @@
                 description: 0->system, 1->user
               content:
                 type: string
+  ```
+
+## Notification
+
+- 傳送通知給特定用戶
+
+  > 看要使用哪種 bot，使用者 id 在隨之調整，先暫時以 line_id 表示之。
+
+  ```python
+  async def push_notification(line_id: str, title: str, content: str) -> None:
   ```
 
 # 課程通知
