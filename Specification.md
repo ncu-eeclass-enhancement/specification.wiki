@@ -143,7 +143,7 @@
                 description: 0->system, 1->user
               content:
                 type: string
-              created_time:
+              timestamp:
                 type: datetime
   ```
 
