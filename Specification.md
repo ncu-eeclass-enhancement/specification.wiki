@@ -145,6 +145,7 @@
                 type: string
               timestamp:
                 type: datetime
+                description: in ISO 8601 format
   ```
 
 ## Notification
