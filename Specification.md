@@ -135,17 +135,8 @@
               type: string
       responses:
         200:
-          application/json:
-            type: object
-            properties:
-              sender:
-                type: number
-                description: 0->system, 1->user
-              content:
-                type: string
-              timestamp:
-                type: datetime
-                description: in ISO 8601 format
+          type: string
+              
   ```
 
 ## Notification
