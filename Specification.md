@@ -121,6 +121,10 @@
 
 - 傳送訊息
 
+  > 使用 stream 的方式回傳回應字串，範例回應如下
+  >
+  > https://github.com/user-attachments/assets/7dcb427d-a939-405d-abd9-96bde95c3cce
+
   ```raml
   /message/{courseId}/send:
     post:
